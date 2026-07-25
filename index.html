@@ -320,26 +320,23 @@
                     </div>
                 </div>
                 <!-- Join the Resistance Section -->
-                <div
-                    class="bg-surface-container-high border-2 border-primary-container/30 p-8 md:p-10 comic-panel shadow-none overflow-hidden group">
-                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                        <div class="flex-1 space-y-3">
-                            <h2 class="font-display-xl text-headline-md text-primary uppercase">JOIN THE RESISTANCE</h2>
-                            <p class="font-body-md text-on-surface-variant">Spread the word! Got friends stuck on tech
-                                concepts? Invite them to drop their doubts.</p>
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-4 shrink-0">
-                            <button
-                                class="bg-surface-dim border-2 border-primary-container text-primary font-label-sm text-xs px-6 py-3 uppercase font-bold hover:bg-primary-container hover:text-white transition-colors flex items-center gap-2">
-                                COPY LINK <span class="material-symbols-outlined text-sm">link</span>
-                            </button>
-                            <button
-                                class="bg-primary-container text-white font-label-sm text-xs px-6 py-3 uppercase font-bold hover:brightness-110 transition-all flex items-center gap-2 shadow-lg">
-                                SHARE TO INSTAGRAM <span class="material-symbols-outlined text-sm">smartphone</span>
-                            </button>
-                        </div>
+                <div class="bg-surface-container-high border-2 border-primary-container/30 p-8 md:p-10 comic-panel shadow-none overflow-hidden group">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex-1 space-y-3">
+                        <h2 class="font-display-xl text-headline-md text-primary uppercase">BROADCAST THE SIGNAL</h2>
+                        <p class="font-body-md text-on-surface-variant">Got friends stuck on tricky tech concepts? Share the portal and let Gopalan clear their doubts!</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+                        <button id="copyBtn" onclick="handleCopyLink()" class="bg-surface-dim border-2 border-primary-container text-primary font-label-sm text-xs px-6 py-3 uppercase font-bold hover:bg-primary-container hover:text-white transition-colors flex items-center gap-2">
+                            <span id="copyText">COPY LINK</span> <span class="material-symbols-outlined text-sm" id="copyIcon">link</span>
+                        </button>
+
+                        <button onclick="handleInstagramShare()" class="bg-primary-container text-white font-label-sm text-xs px-6 py-3 uppercase font-bold hover:brightness-110 transition-all flex items-center gap-2 shadow-lg">
+                            SHARE TO INSTAGRAM <span class="material-symbols-outlined text-sm">smartphone</span>
+                        </button>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
     </main>
@@ -421,6 +418,40 @@
         setTimeout(() => {
             copyBtn.innerHTML = originalText;
         }, 2000);
+    }
+    // Copy Link Logic
+    function handleCopyLink() {
+        const copyText = document.getElementById('copyText');
+        const copyIcon = document.getElementById('copyIcon');
+        
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            copyText.innerText = 'COPIED!';
+            copyIcon.innerText = 'check';
+            
+            setTimeout(() => {
+                copyText.innerText = 'COPY LINK';
+                copyIcon.innerText = 'link';
+            }, 2000);
+        });
+    }
+
+    // Instagram / Mobile Native Share Handler
+    function handleInstagramShare() {
+        const shareData = {
+            title: 'Ask Geek Gopalan',
+            text: 'Got a tech doubt? Ask Geek Gopalan and get your concepts cleared!',
+            url: window.location.href
+        };
+
+        // If on mobile browser with native share support
+        if (navigator.share) {
+            navigator.share(shareData).catch((err) => console.log('Share canceled:', err));
+        } else {
+            // Desktop Fallback: Copy link and open Instagram
+            navigator.clipboard.writeText(window.location.href);
+            alert('Portal link copied to clipboard! Redirecting to Instagram...');
+            window.open('https://instagram.com/ieeecsgecpkd', '_blank');
+        }
     }
     </script>
 </body>
