@@ -361,43 +361,67 @@
         </div>
     </footer>
     <script>
-        // Micro-interactions
-        document.querySelectorAll('.comic-panel').forEach(panel => {
-            panel.addEventListener('mouseenter', () => {
-                const colors = ['#b22222', '#ffdad6', '#ede1c9'];
-                const randomColor = colors[Math.floor(Math.random() * colors.length)];
-                panel.style.borderColor = randomColor;
-            });
-            panel.addEventListener('mouseleave', () => {
-                panel.style.borderColor = 'var(--vintage-paper)';
-            });
-        });
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzop4_PYRBOh1nVJqLFGC6pc7H5gNCSYgigmU8FmaGj6VD2xYwa9UsJ2RcAYIld0CCvew/exec";
 
-        // Form submission simulated effect
-        const form = document.querySelector('form');
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const btn = form.querySelector('button');
-                const originalText = btn.innerText;
-                btn.innerText = "TRANSMITTING...";
-                btn.classList.add('animate-pulse');
+    // Form Submission for "Doubts"
+    const form = document.querySelector('form');
+    const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+
+    if (form && submitBtn) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const textarea = form.querySelector('textarea');
+            const inputHandle = form.querySelector('input[type="text"]');
+            const originalText = submitBtn.innerText;
+
+            submitBtn.innerText = "TRANSMITTING...";
+            submitBtn.disabled = true;
+
+            const payload = {
+                type: 'doubt',
+                question: textarea ? textarea.value : '',
+                handle: (inputHandle && inputHandle.value) ? inputHandle.value : 'Anonymous'
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                submitBtn.innerText = "TRANSMITTED SUCCESS! ☕";
+                form.reset();
 
                 setTimeout(() => {
-                    btn.innerText = "MISSION SUCCESS!";
-                    btn.classList.remove('animate-pulse');
-                    btn.classList.replace('bg-primary-container', 'bg-secondary');
-                    btn.classList.replace('text-on-primary-container', 'text-on-secondary');
-                    form.reset();
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                }, 3000);
 
-                    setTimeout(() => {
-                        btn.innerText = originalText;
-                        btn.classList.replace('bg-secondary', 'bg-primary-container');
-                        btn.classList.replace('text-on-secondary', 'text-on-primary-container');
-                    }, 3000);
-                }, 1500);
-            });
-        }
+            } catch (error) {
+                console.error("Transmission error:", error);
+                submitBtn.innerText = "TRANSMISSION FAILED!";
+                setTimeout(() => {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                }, 3000);
+            }
+        });
+    }
+
+    // Interactive Copy Link Logic
+    function copyPortalLink() {
+        navigator.clipboard.writeText(window.location.href);
+        const copyBtn = document.querySelector('button[onclick*="copyPortalLink"]') || event.target;
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = 'COPIED! <span class="material-symbols-outlined text-sm">check</span>';
+        setTimeout(() => {
+            copyBtn.innerHTML = originalText;
+        }, 2000);
+    }
     </script>
 </body>
 

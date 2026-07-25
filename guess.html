@@ -97,7 +97,7 @@
         }
     </script>
 </head>
-<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden min-h-screen flex flex-col">
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
 <div class="fixed inset-0 pulp-texture z-50"></div>
 <!-- Navbar -->
 <header class="bg-surface border-b border-outline-variant fixed top-0 left-0 w-full z-50">
@@ -124,31 +124,22 @@
         </div>
     </nav>
 </header>
-<main class="flex-grow flex flex-col relative overflow-y-auto pt-28">
-    <section class="flex-grow relative flex items-center justify-center py-12 md:py-16">
-        <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-            <span class="word-tag animate-word font-headline-md text-primary opacity-80 text-4xl pointer-events-auto" style="top: 15%; left: 12%; animation-delay: 0s;">Sidharth</span>
-            <span class="word-tag animate-word font-label-sm text-outline opacity-60 text-2xl pointer-events-auto" style="top: 70%; left: 8%; animation-delay: 1.5s;">@tech_geek</span>
-            <span class="word-tag animate-word font-headline-lg text-secondary opacity-90 text-5xl pointer-events-auto" style="top: 20%; left: 80%; animation-delay: 2.2s;">Anandhu</span>
-            <span class="word-tag animate-word font-body-lg text-primary opacity-50 text-xl pointer-events-auto" style="top: 80%; left: 75%; animation-delay: 0.8s;">Devika</span>
-            <span class="word-tag animate-word font-headline-md text-outline opacity-70 text-3xl pointer-events-auto" style="top: 8%; left: 48%; animation-delay: 3.1s;">Anjali</span>
-            <span class="word-tag animate-word font-label-sm text-secondary opacity-40 text-lg pointer-events-auto" style="top: 88%; left: 32%; animation-delay: 4.5s;">Gopika</span>
-            <span class="word-tag animate-word font-headline-md text-primary opacity-60 text-2xl pointer-events-auto" style="top: 50%; left: 88%; animation-delay: 1.2s;">Rahul_V</span>
-            <span class="word-tag animate-word font-body-md text-outline opacity-50 text-xl pointer-events-auto" style="top: 45%; left: 4%; animation-delay: 2.8s;">Meghna</span>
-            <span class="word-tag animate-word font-headline-md text-outline-variant opacity-30 text-2xl pointer-events-auto" style="top: 30%; left: 25%; animation-delay: 5s;">Vimal</span>
-            <span class="word-tag animate-word font-label-sm text-primary/40 opacity-40 text-lg pointer-events-auto" style="top: 60%; left: 65%; animation-delay: 0.5s;">Kiran_K</span>
+<main class="flex-grow flex flex-col relative pt-28">
+    <section class="flex-grow relative flex flex-col items-center pt-12 md:pt-16 pb-0">
+        <div id="wordCloudContainer" class="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+            <span class="word-tag animate-word font-label-sm text-outline/40 opacity-40 text-lg pointer-events-auto" style="top: 50%; left: 45%;">Loading suspect cloud...</span>
         </div>
-
-        <div class="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl w-full my-auto">
-            <header class="mb-10 md:mb-14">
+        <div class="relative z-20 flex flex-col items-center text-center px-4 max-w-5xl w-full flex-grow">
+            <header class="mt-auto mb-2 md:mb-4 relative z-30">
                 <h1 class="font-display-xl text-3d-red text-4xl md:text-6xl uppercase mb-4 tracking-wide">WHO IS THE NEW GEEK GOPALAN?</h1>
                 <p class="font-label-sm text-outline uppercase tracking-widest text-sm max-w-xl mx-auto leading-relaxed">Type a name below to add to the suspect cloud in real time.</p>
             </header>
 
-            <div class="relative flex items-center justify-center my-4">
-                <div class="absolute w-[350px] h-[350px] md:w-[400px] md:h-[400px] radial-glow animate-pulse-glow-radial rounded-full opacity-60"></div>
-                <div class="relative z-10 w-64 h-80 md:w-80 md:h-[380px] flex items-end overflow-hidden">
-                    <img src="assets/gopalan-silhouette2.png" class="w-full h-full object-contain filter contrast-125 brightness-75 grayscale drop-shadow-[0_0_20px_rgba(178,34,34,0.4)]" alt="Geek Gopalan Silhouette" onerror="this.onerror=null; this.outerHTML='<svg class=\'w-full h-full text-surface gopalan-silhouette drop-shadow-[0_0_10px_rgba(178,34,34,0.3)]\' viewBox=\'0 0 200 250\'><path d=\'M100 20C80 20 65 35 65 55C65 70 75 83 85 88C60 95 40 120 35 150L25 250H175L165 150C160 120 140 95 115 88C125 83 135 70 135 55C135 35 120 20 100 20Z\' fill=\'currentColor\'></path></svg>';"/>
+            <div class="relative flex items-end justify-center w-full overflow-hidden">
+                <div class="absolute w-[450px] h-[450px] md:w-[900px] md:h-[900px] radial-glow animate-pulse-glow-radial rounded-full opacity-60 bottom-0 mb-[-100px]"></div>
+                <div class="relative z-10 w-[300px] sm:w-[450px] md:w-[800px] flex items-end justify-center">
+                        <img src="assets/gopalan-silhouette2.png" alt="Geek Gopalan Silhouette"
+                            class="w-full h-auto filter contrast-125 brightness-75 grayscale drop-shadow-[0_20px_60px_rgba(178,34,34,0.5)]" />
                 </div>
             </div>
         </div>
@@ -174,15 +165,100 @@
         </p>
 </footer>
 <script>
-        // Simple word cloud tag randomizer for movement speed/range
-        document.querySelectorAll('.word-tag').forEach(tag => {
-            const randomX = (Math.random() - 0.5) * 40;
-            const randomY = (Math.random() - 0.5) * 40;
-            const randomDur = 8 + Math.random() * 7;
-            const randomDelay = Math.random() * -10;
+    // 1. PASTE THE SAME GOOGLE APPS SCRIPT WEB APP URL HERE:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzop4_PYRBOh1nVJqLFGC6pc7H5gNCSYgigmU8FmaGj6VD2xYwa9UsJ2RcAYIld0CCvew/exec";
+
+    // Submit Guessed Name
+    const guessForm = document.querySelector('form');
+    const guessInput = guessForm ? guessForm.querySelector('input') : null;
+    const guessBtn = guessForm ? guessForm.querySelector('button[type="submit"]') : null;
+
+    if (guessForm && guessInput && guessBtn) {
+        guessForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
             
-            tag.style.animationDuration = `${randomDur}s`;
-            tag.style.animationDelay = `${randomDelay}s`;
+            const name = guessInput.value.trim();
+            if (!name) return;
+
+            const originalBtnText = guessBtn.innerHTML;
+            guessBtn.innerHTML = 'SUBMITTING... 🕵️';
+            guessBtn.disabled = true;
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'guess',
+                        guessedName: name
+                    })
+                });
+
+                guessBtn.innerHTML = 'GUESS LOGGED! 🚀';
+                guessInput.value = '';
+                
+                // Reload floating names immediately
+                fetchGuesses();
+
+                setTimeout(() => {
+                    guessBtn.innerHTML = originalBtnText;
+                    guessBtn.disabled = false;
+                }, 3000);
+
+            } catch (err) {
+                guessBtn.innerHTML = 'FAILED! TRY AGAIN';
+                setTimeout(() => {
+                    guessBtn.innerHTML = originalBtnText;
+                    guessBtn.disabled = false;
+                }, 3000);
+            }
         });
-    </script>
+    }
+
+    // Fetch and render floating Word Cloud dynamically from Google Sheets
+    async function fetchGuesses() {
+    const cloudContainer = document.getElementById('wordCloudContainer');
+    if (!cloudContainer) return;
+
+    try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        
+        if (data && data.names && data.names.length > 0) {
+            // Take up to 15 most recent guesses
+            const recentNames = data.names.slice(-15);
+            
+            const fontClasses = [
+                'font-headline-md text-primary opacity-80 text-3xl',
+                'font-label-sm text-outline opacity-60 text-xl',
+                'font-headline-lg text-secondary opacity-90 text-4xl',
+                'font-body-lg text-primary opacity-50 text-2xl',
+                'font-headline-md text-outline opacity-70 text-2xl'
+            ];
+
+            cloudContainer.innerHTML = recentNames.map((name, i) => {
+                // Distribute across screen coordinates safely
+                const top = Math.floor(10 + (i * 5) % 75); 
+                const left = Math.floor(8 + (i * 13) % 80);
+                const delay = (i * 0.4).toFixed(1);
+                const randomStyle = fontClasses[i % fontClasses.length];
+
+                return `<span class="word-tag animate-word ${randomStyle} pointer-events-auto" style="top: ${top}%; left: ${left}%; animation-delay: ${delay}s;">${escapeHtml(name)}</span>`;
+            }).join('');
+        } else {
+            cloudContainer.innerHTML = `<span class="word-tag animate-word font-label-sm text-outline/40 opacity-50 text-sm pointer-events-auto" style="top: 50%; left: 40%;">Be the first to drop a guess below! 🕵️</span>`;
+        }
+    } catch (err) {
+        console.error("Error fetching guesses:", err);
+    }
+}
+
+    function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Load word cloud on page open
+    window.addEventListener('DOMContentLoaded', fetchGuesses);
+</script>
 </body></html>
