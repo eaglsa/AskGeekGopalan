@@ -19,6 +19,10 @@
             --deep-noir: #0d0d0d;
         }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--deep-noir);
             color: var(--vintage-paper);
@@ -192,28 +196,28 @@
     <!-- Header / Top Bar -->
     <header
         class="fixed top-0 left-0 w-full z-50 bg-surface-dim border-b-4 border-primary shadow-[4px_4px_0px_0px_rgba(178,34,34,1)]">
-        <nav class="grid grid-cols-3 items-center w-full px-6 md:px-12 py-5 max-w-[1400px] mx-auto">
+        <nav class="grid grid-cols-3 items-center w-full px-3 sm:px-6 md:px-12 py-5 max-w-[1400px] mx-auto">
 
-            <div class="flex items-center gap-6 justify-start pl-2">
-                <div class="h-12 flex items-center justify-center">
-                    <img src="assets/sb.png" class="w-32 md:w-44 h-auto object-contain" alt="IEEE SB Logo" />
+            <div class="flex items-center gap-2 sm:gap-6 justify-start pl-0 sm:pl-2 min-w-0">
+                <div class="h-8 sm:h-12 flex items-center justify-center shrink-0">
+                    <img src="assets/sb.png" class="w-14 sm:w-32 md:w-44 h-auto object-contain" alt="IEEE SB Logo" />
                 </div>
-                <div class="h-12 w-auto flex items-center justify-center">
-                    <img src="assets/ieee cs logo white.png" class="h-10 md:h-12 w-auto object-contain"
+                <div class="h-8 sm:h-12 w-auto flex items-center justify-center shrink-0">
+                    <img src="assets/ieee cs logo white.png" class="h-5 sm:h-10 md:h-12 w-auto object-contain"
                         alt="IEEE CS Logo" />
                 </div>
             </div>
 
-            <div class="flex justify-center">
+            <div class="flex justify-center min-w-0">
                 <span
-                    class="font-display-xl text-2xl md:text-4xl text-primary uppercase tracking-widest whitespace-nowrap">ASK
+                    class="font-display-xl text-[3vw] sm:text-2xl md:text-4xl text-primary uppercase tracking-normal sm:tracking-widest whitespace-nowrap">ASK
                     GEEK GOPALAN</span>
             </div>
 
-            <div class="flex justify-end">
-                <a class="group flex items-center gap-2 bg-primary-container text-on-primary-container px-5 py-2.5 btn-3d font-label-sm text-label-sm uppercase font-bold"
+            <div class="flex justify-end min-w-0">
+                <a class="group flex items-center gap-1.5 sm:gap-2 bg-primary-container text-on-primary-container px-2 sm:px-5 py-2 sm:py-2.5 btn-3d font-label-sm text-label-sm uppercase font-bold shrink-0"
                     href="https://instagram.com/ieeecsgecpkd" target="_blank">
-                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" viewbox="0 0 24 24">
                         <path
                             d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
                         </path>
@@ -240,26 +244,26 @@
                 </p>
             </div>
 
-            <div class="relative flex flex-col items-center group w-full -mt-12 md:-mt-32">
+            <div class="relative flex flex-col items-center group w-full mt-[clamp(-140px,-10vw,-40px)]">
                 <div
-                    class="relative w-[450px] h-[550px] sm:w-[750px] sm:h-[800px] md:w-[1000px] md:h-[1050px] flex items-end justify-center">
+                    class="relative w-[min(92vw,1000px)] aspect-[1000/1050] flex items-end justify-center">
                     <div
                         class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[140%] h-[140%] bg-radial-gradient from-primary/50 via-transparent to-transparent opacity-60 blur-3xl pointer-events-none">
                     </div>
 
                     <div class="relative z-10 w-full h-full flex items-end justify-center">
                         <img src="assets/gopalan-silhouette2.png" alt="Geek Gopalan Silhouette"
-                            class="w-full h-full object-contain -translate-y-8 md:-translate-y-16 filter contrast-125 brightness-75 grayscale drop-shadow-[0_20px_60px_rgba(178,34,34,0.5)]" />
+                            class="w-full h-full object-contain -translate-y-[3%] md:-translate-y-[6%] filter contrast-125 brightness-75 grayscale drop-shadow-[0_20px_60px_rgba(178,34,34,0.5)]" />
                     </div>
 
                     <div
-                        class="absolute top-[15%] right-[10%] md:top-[25%] md:right-[22%] bg-primary text-on-primary p-4 rounded-full shadow-2xl border-4 border-deep-noir animate-bounce z-20">
-                        <span class="material-symbols-outlined text-4xl md:text-5xl font-bold"
+                        class="absolute top-[15%] right-[10%] md:top-[25%] md:right-[22%] bg-primary text-on-primary p-[3vw] md:p-4 rounded-full shadow-2xl border-4 border-deep-noir animate-bounce z-20">
+                        <span class="material-symbols-outlined text-[7vw] sm:text-4xl md:text-5xl font-bold"
                             style="font-variation-settings: 'FILL' 1;">question_mark</span>
                     </div>
                 </div>
 
-                <a class="-mt-24 md:-mt-[150px] z-20 bg-surface-container-high p-5 md:p-6 comic-panel skew-panel inline-block hover:scale-105 transition-transform border-4 border-primary shadow-[8px_8px_0px_0px_rgba(178,34,34,1)]"
+                <a class="mt-[clamp(-170px,-15vw,-70px)] z-20 bg-surface-container-high p-5 md:p-6 comic-panel skew-panel inline-block hover:scale-105 transition-transform border-4 border-primary shadow-[8px_8px_0px_0px_rgba(178,34,34,1)]"
                     href="guess.html">
                     <p
                         class="font-label-sm text-sm md:text-base text-primary uppercase font-bold tracking-widest flex items-center gap-2">
