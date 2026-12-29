@@ -63,6 +63,90 @@
             pointer-events: none;
         }
 
+        /* Hero photo: enlarged + top empty space cropped.
+           --pw  = photo width (bigger number = bigger Gopalan)
+           --px  = horizontal position (smaller number = further left)
+           0.60  = visible height (bigger = shows more of the body)
+           0.185 = how much empty space above his head is cut off */
+        .hero-photo {
+            --pw: min(120vw, 1000px);
+            --px: 38%;
+            position: relative;
+            width: 100%;
+            height: calc(var(--pw) * 0.60);
+            overflow: hidden;
+        }
+
+        .hero-photo > img {
+            position: absolute;
+            left: var(--px);
+            top: 0;
+            width: var(--pw);
+            max-width: none;
+            height: auto;
+            transform: translate(-50%, calc(var(--pw) * -0.185));
+        }
+
+        @media (min-width: 768px) {
+            .hero-photo {
+                --pw: min(140vw, 1000px);
+                --px: 50%;
+            }
+        }
+
+        /* Speech bubble (hero intro) */
+        .speech-bubble {
+            position: relative;
+            background: var(--vintage-paper);
+            color: var(--deep-noir);
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px var(--pulp-crimson);
+            padding: 0.6rem 0.75rem;
+            transform: rotate(-1deg);
+            text-align: left;
+        }
+
+        /* Tail points left, towards the face */
+        .speech-bubble::before,
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            border-style: solid;
+        }
+
+        .speech-bubble::before {
+            left: -17px;
+            top: 1.5rem;
+            border-width: 10px 17px 10px 0;
+            border-color: transparent #000 transparent transparent;
+        }
+
+        .speech-bubble::after {
+            left: -11px;
+            top: calc(1.5rem + 3px);
+            border-width: 7px 13px 7px 0;
+            border-color: transparent var(--vintage-paper) transparent transparent;
+        }
+
+        @media (min-width: 768px) {
+            .speech-bubble {
+                padding: 1rem 1.25rem;
+                box-shadow: 6px 6px 0px var(--pulp-crimson);
+            }
+
+            .speech-bubble::before {
+                left: -24px;
+                top: 2rem;
+                border-width: 14px 24px 14px 0;
+            }
+
+            .speech-bubble::after {
+                left: -17px;
+                top: calc(2rem + 3px);
+                border-width: 11px 19px 11px 0;
+            }
+        }
+
         .input-glow:focus {
             outline: none;
             box-shadow: 0 0 15px rgba(178, 34, 34, 0.4);
@@ -244,38 +328,29 @@
                 </p>
             </div>
 
-            <div class="relative flex flex-col items-center group w-full mt-[clamp(-140px,-10vw,-40px)]">
-                <div
-                    class="relative w-[min(92vw,1000px)] aspect-[1000/1050] flex items-end justify-center">
-                    <div
-                        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[140%] h-[140%] bg-radial-gradient from-primary/50 via-transparent to-transparent opacity-60 blur-3xl pointer-events-none">
+            <div class="relative w-full mt-2">
+                <!-- Photo is cropped & enlarged with CSS (.hero-photo), bubble sits on top of it -->
+                <div class="hero-photo">
+                    <!-- red glow behind the photo -->
+                    <div class="absolute inset-0 pointer-events-none"
+                        style="background: radial-gradient(ellipse at 50% 45%, rgba(178,34,34,0.5) 0%, transparent 65%);">
                     </div>
 
-                    <div class="relative z-10 w-full h-full flex items-end justify-center">
-                        <img src="assets/gopalan-silhouette2.png" alt="Geek Gopalan Silhouette"
-                            class="w-full h-full object-contain -translate-y-[3%] md:-translate-y-[6%] filter contrast-125 brightness-75 grayscale drop-shadow-[0_20px_60px_rgba(178,34,34,0.5)]" />
-                    </div>
+                    <img src="assets/geek-gopalan.png" alt="Geek Gopalan"
+                        class="drop-shadow-[0_20px_60px_rgba(178,34,34,0.5)]" />
 
+                    <!-- Intro speech bubble -->
                     <div
-                        class="absolute top-[15%] right-[10%] md:top-[25%] md:right-[22%] bg-primary text-on-primary p-[3vw] md:p-4 rounded-full shadow-2xl border-4 border-deep-noir animate-bounce z-20">
-                        <span class="material-symbols-outlined text-[7vw] sm:text-4xl md:text-5xl font-bold"
-                            style="font-variation-settings: 'FILL' 1;">question_mark</span>
+                        class="speech-bubble z-20 absolute -right-3 top-[6%] w-[160px] sm:w-[220px] md:right-[6%] md:top-[10%] md:w-[280px]">
+                        <p data-type class="font-display-xl text-lg sm:text-2xl md:text-3xl uppercase leading-none mb-1 md:mb-2">Hi, I’m Ansaaf!</p>
+                        <p data-type class="font-body-lg text-[13px] sm:text-base md:text-lg leading-snug">From S8 CSE. I may not know everything, but I know who does. Ask away!</p>
                     </div>
                 </div>
-
-                <a class="mt-[clamp(-170px,-15vw,-70px)] z-20 bg-surface-container-high p-5 md:p-6 comic-panel skew-panel inline-block hover:scale-105 transition-transform border-4 border-primary shadow-[8px_8px_0px_0px_rgba(178,34,34,1)]"
-                    href="guess.html">
-                    <p
-                        class="font-label-sm text-sm md:text-base text-primary uppercase font-bold tracking-widest flex items-center gap-2">
-                        THINK YOU KNOW WHO THE NEW GEEK GOPALAN IS? <span
-                            class="bg-primary text-on-primary px-3 py-1 ml-2">[GUESS WHO 🔍]</span>
-                    </p>
-                </a>
             </div>
         </section>
         <!-- Input Portal Section -->
-        <section id="portal">
-            <div class="max-w-3xl mx-auto relative space-y-8 mt-12 md:mt-24">
+        <section id="portal" class="relative z-30 !-mt-[6vw] md:!-mt-[60px]">
+            <div class="max-w-3xl mx-auto relative space-y-8">
                 <div class="relative">
                     <div
                         class="absolute -top-6 -left-6 bg-secondary text-on-secondary px-6 py-2 skew-panel z-20 font-display-xl text-headline-md shadow-lg border-2 border-black uppercase">
@@ -364,6 +439,33 @@
     <script>
     // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzop4_PYRBOh1nVJqLFGC6pc7H5gNCSYgigmU8FmaGj6VD2xYwa9UsJ2RcAYIld0CCvew/exec";
+
+    // Typing animation for the speech bubble
+    (function typeBubble() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const letters = [];
+        document.querySelectorAll('[data-type]').forEach((el) => {
+            const text = el.textContent;
+            el.textContent = '';
+            // Hidden letters still take up space, so the bubble never changes size
+            for (const ch of text) {
+                const span = document.createElement('span');
+                span.textContent = ch;
+                span.style.visibility = 'hidden';
+                el.appendChild(span);
+                letters.push(span);
+            }
+        });
+
+        let i = 0;
+        function typeNext() {
+            if (i >= letters.length) return;
+            letters[i++].style.visibility = 'visible';
+            setTimeout(typeNext, 35); // smaller number = faster typing
+        }
+        setTimeout(typeNext, 500);    // short pause before it starts
+    })();
 
     // Form Submission for "Doubts"
     const form = document.querySelector('form');
